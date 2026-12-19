@@ -45,13 +45,9 @@ jobs:
     runs-on: self-hosted
     environment: ${{ github.event.inputs.environment || 'staging' }}
     steps:
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/cicd-test1:latest
-            docker rm -f cicd-test1 || true
-            docker run -d --name cicd-test1 ${{ secrets.DOCKER_USERNAME }}/cicd-test1:latest
+      - name: Deploy locally
+        run: |
+          echo "Deploying to ${{ github.event.inputs.environment || 'staging' }}"
+          docker pull ${{ secrets.DOCKER_USERNAME }}/cicd-test1:latest
+          docker rm -f cicd-test1 || true
+          docker run -d --name cicd-test1 ${{ secrets.DOCKER_USERNAME }}/cicd-test1:latest
